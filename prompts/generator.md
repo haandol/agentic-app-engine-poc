@@ -17,12 +17,12 @@ routes.json:
 Follow CLAUDE.md in the workspace directory strictly.
 
 Key points:
-- Create handler in `handlers/<name>.py` with `def handle(request: dict) -> dict`
-- The `request` dict has keys: `method`, `path`, `query_params`, `path_params`, `body`
-- Update `routes.json` with mapping: `{"METHOD /path": {"module": "handlers.<name>", "function": "handle"}}`
-- Create test in `tests/test_<name>.py` that imports and calls the handler directly
+- Create handler in `handlers/<name>.mjs` with `export function handle(request: HandlerRequest): object`
+- The `request` object has keys: `method`, `path`, `query_params`, `path_params`, `body`
+- Update `routes.json` with mapping: `{"METHOD /path": {"module": "handlers/<name>.mjs", "function": "handle"}}`
+- Create test in `tests/test_<name>.test.mjs` that imports and calls the handler directly
 - No external network calls, file I/O, or env var access in handlers
-- All code must pass `ruff check` and `pytest`
+- All code must pass `eslint` and `vitest`
 
 ## Important
 
